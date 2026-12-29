@@ -6,3 +6,8 @@ services:
     buildCommand: node --check preview.cjs && node --check server/enquiry.cjs
     startCommand: node preview.cjs
     healthCheckPath: /
+    envVars:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: ENQUIRY_FROM_EMAIL
+        sync: false

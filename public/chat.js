@@ -14,7 +14,6 @@
  let phone = '';
  let completed = false;
  let sending = false;
- let activationPending = false;
 
 
  function emailDraft(enquiry){
@@ -45,17 +44,11 @@
   if(sending)return;
 
   type=''; selected=null; visit=false; property=null; question='';
-  email=''; phone=''; completed=false; activationPending=false; input.value='';
+  email=''; phone=''; completed=false; input.value='';
  }
  function contactStep(){
   const enquiry=question || (visit?t('Site visit request','நேரில் பார்வையிட விரும்புகிறேன்'):t('Property enquiry','சொத்து விசாரணை')+' · '+t(...property.name)+' · '+place(property));
   if(!completed){
-   if(activationPending){
-    bubble(t('Email activation is pending. You can send this enquiry using the prepared email draft.','மின்னஞ்சல் சேவையைச் செயல்படுத்த வேண்டியுள்ளது. தயாராக உள்ள மின்னஞ்சல் வரைவைப் பயன்படுத்தி விசாரணையை அனுப்பலாம்.'));
-    link(t('Open email draft','மின்னஞ்சல் வரைவைத் திறக்கவும்'),emailDraft(enquiry));
-    button(t('Edit enquiry details','விசாரணை விவரங்களைத் திருத்தவும்'),()=>{activationPending=false;});
-    return;
-   }
    bubble(t('Enter your mobile number to send your enquiry to our team by email.','எங்கள் குழுவிற்கு மின்னஞ்சல் மூலம் விசாரணையை அனுப்ப உங்கள் கைபேசி எண்ணை உள்ளிடுங்கள்.'));
    const form=document.createElement('form');
    form.className='chat-contact-form';
@@ -88,13 +81,6 @@
       body:JSON.stringify({phone,email,enquiry}),signal:AbortSignal.timeout(20000)
      });
      const result=await response.json();
-     if(response.status===202 && result.activationPending===true){
-      activationPending=true;
-      sending=false;
-      draw();
-      options.querySelector('a')?.focus({preventScroll:true});
-      return;
-     }
      if(!response.ok || result.accepted!==true)throw Error('Submission unconfirmed');
      completed=true;
     } catch {
