@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nilam Estates | Homes & Land</title><link rel="stylesheet" href="/style.css"><script defer src="/catalog.js"></script><script defer src="/app.js"></script><script defer src="/chat.js"></script></head><body><header><a class="brand" href="/"><span>◩</span> Nilam Estates</a><nav id="menu" aria-label="Navigation"><a href="/" data-ta="முகப்பு">Home</a><a href="/plots" data-ta="மனைகள்">Plots</a><a href="/villas" data-ta="வில்லாக்கள்">Villas</a><a href="/contact" data-ta="தொடர்பு">Contact</a></nav><button id="lang"></button></header><main id="app"></main><section id="contact" hidden><h1 id="contact-heading"></h1><h2 id="contact-title">Contact</h2><address id="contact-details"><div><span id="phone-label"></span> <a id="contact-phone"></a></div><div><span id="email-label"></span> <a id="contact-email"></a></div></address><p id="contact-channel"></p><button type="button" id="visit-request"></button></section><footer>Nilam Estates · தமிழ்நாடு</footer>
+<a id="whatsapp-float" hidden target="_blank" rel="noopener noreferrer">
+  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path d="M5.3 22.6a12.4 12.4 0 1 1 4.5 4.5L3 29l2.3-6.4Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path fill="currentColor" d="M11.1 8.8c-.6-.1-1.2.1-1.6.6-1.4 1.5-1.3 3.5-.4 5.2 1.8 3.9 5.3 7.1 9.5 8.2 1.6.4 3.2-.1 4-1.5.3-.5.5-1.5.3-1.8l-3.6-1.8c-.4-.2-.6 0-.9.3l-1.3 1.5c-2.2-.9-4.1-2.5-5.4-4.6l1-1.3c.3-.4.4-.7.2-1.1l-1.4-3.4c-.1-.2-.2-.3-.4-.3Z"/>
+  </svg>
+</a>
+<button id="chat-launch" aria-controls="property-chat" aria-expanded="false" hidden><span aria-hidden="true">◌</span> <b></b></button>
+<section id="property-chat" role="dialog" aria-labelledby="chat-title" hidden>
+ <div class="chat-head"><h2 id="chat-title"></h2><button id="chat-reset" type="button">↺</button><button id="chat-close" type="button">×</button></div>
+ <div class="chat-body"><div id="chat-history" role="log" aria-live="polite"></div><div id="chat-options"></div></div>
+ <form id="chat-question"><input required maxlength="600" id="chat-input"><button id="chat-send" type="submit"></button></form>
+</section>
+</body></html>
+
