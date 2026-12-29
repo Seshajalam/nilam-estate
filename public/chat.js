@@ -83,25 +83,19 @@
     email=address.value.trim();phone='+91'+digits.slice(-10);
     sending=true;submit.disabled=true;
     try {
-     const fields=new URLSearchParams({
-      _subject:'Nilam Estates property enquiry',
-      _url:location.origin+location.pathname,
-      Enquiry:enquiry,
-      Mobile:phone
-     });
-     if(email)fields.set('email',email);
-     const response=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(contactEmail),{
-      method:'POST',headers:{Accept:'application/json'},body:fields,signal:AbortSignal.timeout(20000)
+     const response=await fetch('/api/enquiry',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({phone,email,enquiry}),signal:AbortSignal.timeout(20000)
      });
      const result=await response.json();
-     if(/activat/i.test(result.message || '')){
+     if(response.status===202 && result.activationPending===true){
       activationPending=true;
       sending=false;
       draw();
       options.querySelector('a')?.focus({preventScroll:true});
       return;
      }
-     if(!response.ok || ![true,'true'].includes(result.success))throw Error('Submission unconfirmed');
+     if(!response.ok || result.accepted!==true)throw Error('Submission unconfirmed');
      completed=true;
     } catch {
      sending=false;draw();
